@@ -172,10 +172,10 @@
       { n: 'Brinco de Flor Rosa', k: 'brinco', m: 'flores', p: 10000, i: 'img/img-kid-8.jpg' },
       { n: 'Brinco de Borboleta', k: 'brinco', m: 'bichinhos', p: 10000, i: 'img/img-kid-9.webp' },
       { n: 'Brinco de Lacinho', k: 'brinco', m: 'formas', p: 10000, i: 'img/img-kid-10.webp' },
-      { n: 'Conjunto Flor Colorida', k: 'conjunto', m: 'conjuntos', p: 27000, i: 'img/img-kid-11.webp' },
-      { n: 'Conjunto Borboleta Rosa', k: 'conjunto', m: 'conjuntos', p: 27000, i: 'img/img-kid-12.webp' },
-      { n: 'Conjunto Coração Rosé', k: 'conjunto', m: 'conjuntos', p: 27000, i: 'img/img-kid-13.webp' },
-      { n: 'Conjunto Borboleta Azul', k: 'conjunto', m: 'conjuntos', p: 27000, i: 'img/img-kid-14.webp' },
+      { n: 'Conjunto Flor Colorida', k: 'conjunto', m: 'conjuntos', p: 27000, i: 'img/img-kid-11.webp', partes: [['Colar', 16000], ['Brincos', 12000]] },
+      { n: 'Conjunto Borboleta Rosa', k: 'conjunto', m: 'conjuntos', p: 27000, i: 'img/img-kid-12.webp', partes: [['Colar', 16000], ['Brincos', 12000]] },
+      { n: 'Conjunto Coração Rosé', k: 'conjunto', m: 'conjuntos', p: 27000, i: 'img/img-kid-13.webp', partes: [['Colar', 16000], ['Brincos', 12000]] },
+      { n: 'Conjunto Borboleta Azul', k: 'conjunto', m: 'conjuntos', p: 27000, i: 'img/img-kid-14.webp', partes: [['Colar', 16000], ['Brincos', 12000]] },
       { n: 'Colar de Coração', k: 'colar', m: 'conjuntos', p: 16000, i: 'img/img-kid-15.webp' }
     ]
   };
