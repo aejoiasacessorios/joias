@@ -13,6 +13,9 @@
   const mqFine = window.matchMedia('(pointer: fine)');
   const reduced = () => mqReduce.matches;
   const waLink = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  // Movimento real do rato: ao rolar, o navegador gera "movimentos falsos" que faziam botões e cards mexerem sozinhos
+  let lastX = -1, lastY = -1, realMove = true;
+  window.addEventListener('pointermove', (e) => { realMove = e.clientX !== lastX || e.clientY !== lastY; lastX = e.clientX; lastY = e.clientY; }, { capture: true, passive: true });
   const safe = (nome, fn) => { try { fn(); } catch (e) { console.error(`[AE] Falha em "${nome}":`, e); } };
 
 
@@ -78,12 +81,13 @@
   }
 
   function initScrollUI() {
-    const bar = $('[data-progress]'), cta = $('.mobile-cta'), order = $('#encomendar');
+    const bar = $('[data-progress]'), cta = $('.mobile-cta'), order = $('#encomendar'), wa = $('.wa-float');
     let inOrder = false;
     scrollFns.push(() => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.transform = `scaleX(${(max > 0 ? window.scrollY / max : 0).toFixed(4)})`;
       cta.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.7 && !inOrder);
+      if (wa) wa.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.7);
     });
     new IntersectionObserver(([en]) => { inOrder = en.isIntersecting; scrollFns.forEach((f) => f()); }, { threshold: 0.2 }).observe(order);
   }
@@ -128,6 +132,8 @@
     hero.addEventListener('pointerleave', () => pause(false));
     hero.addEventListener('focusin', () => pause(true));
     hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget)) pause(false); });
+    // O carrossel só avança enquanto está à vista
+    if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => hero.classList.toggle('is-paused-view', !en.isIntersecting), { threshold: 0.15 }).observe(hero);
     go(0);
   }
 
@@ -273,7 +279,7 @@
 
     if (!reduz) {
       track.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
+        if (e.pointerType !== 'mouse' || !realMove) return;
         const c = e.target.closest('.kid-card'); if (!c) return;
         const r = c.getBoundingClientRect();
         c.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width) - 0.5) * 10}deg`);
@@ -327,7 +333,8 @@
      Para trocar o texto de um card, edite os atributos data-cap e data-alt no HTML. */
   function initLightbox() {
     const dlg = $('[data-lb-dialog]'); if (!dlg) return;
-    const cards = $$('[data-lb]');
+    const all = $$('[data-lb]');
+    let cards = all; // o grupo de fotos da que foi tocada (furo ou embalagens)
     const img = $('[data-lb-img]', dlg), cap = $('[data-lb-cap]', dlg), count = $('[data-lb-count]', dlg);
     let idx = 0, opener = null;
 
@@ -349,7 +356,7 @@
       if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
     };
 
-    cards.forEach((c, i) => c.addEventListener('click', () => open(i, c)));
+    all.forEach((c) => c.addEventListener('click', () => { cards = all.filter((x) => x.dataset.lbGroup === c.dataset.lbGroup); open(cards.indexOf(c), c); }));
     $('[data-lb-close]', dlg).addEventListener('click', close);
     $('[data-lb-prev]', dlg).addEventListener('click', () => show(idx - 1));
     $('[data-lb-next]', dlg).addEventListener('click', () => show(idx + 1));
@@ -561,14 +568,14 @@
     window.addEventListener('pointermove', (e) => {
       x = e.clientX; y = e.clientY;
       if (!raf) { raf = true; requestAnimationFrame(() => { cur.style.transform = `translate(${x}px, ${y}px)`; raf = false; }); }
-      cur.classList.toggle('is-hover', Boolean(e.target.closest('a, button, .jcard, .kid-card, .furo-card, .chip, .duo-tab')));
+      cur.classList.toggle('is-hover', Boolean(e.target.closest('a, button, .jcard, .kid-card, .furo-card, .bag-card, .chip, .duo-tab')));
     }, { passive: true });
     $$('.magnetic').forEach((el) => {
-      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.translate = `${((e.clientX - (r.left + r.width / 2)) * 0.2).toFixed(1)}px ${((e.clientY - (r.top + r.height / 2)) * 0.26).toFixed(1)}px`; });
+      el.addEventListener('pointermove', (e) => { if (!realMove) return; const r = el.getBoundingClientRect(); el.style.translate = `${((e.clientX - (r.left + r.width / 2)) * 0.2).toFixed(1)}px ${((e.clientY - (r.top + r.height / 2)) * 0.26).toFixed(1)}px`; });
       el.addEventListener('pointerleave', () => { el.style.translate = ''; });
     });
     $$('[data-tilt]').forEach((el) => {
-      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 6).toFixed(2)}deg`); el.style.setProperty('--rx', `${(-((e.clientY - r.top) / r.height - 0.5) * 6).toFixed(2)}deg`); });
+      el.addEventListener('pointermove', (e) => { if (!realMove) return; const r = el.getBoundingClientRect(); el.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 6).toFixed(2)}deg`); el.style.setProperty('--rx', `${(-((e.clientY - r.top) / r.height - 0.5) * 6).toFixed(2)}deg`); });
       el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
     });
   }

@@ -13,8 +13,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=5">
- <link rel="icon" type="image/png" href="img/ae-favicon-final.png">
-<link rel="apple-touch-icon" href="img/ae-favicon-final.png">
   <script>document.documentElement.classList.add('js');</script>
   <script src="js/main.js?v=5" defer></script>
 </head>
@@ -59,23 +57,22 @@
     <div class="hero-slides" data-slides>
 
       <!-- Destaque 0 -->
-      <article class="hero-slide is-active" aria-roledescription="diapositivo" aria-label="1 de 5">
+      <article class="hero-slide hero-slide--logo is-active" aria-roledescription="diapositivo" aria-label="1 de 5">
+        <figure class="hero-media" aria-hidden="true"></figure>
+        <div class="hero-logo"><img src="img/slider-0.webp" alt="Logótipo da AE Joias &amp; Acessórios" width="1600" height="900" fetchpriority="high"></div>
         <div class="hero-copy">
           <p class="eyebrow" data-fade>AE Joias &amp; Acessórios · Luanda</p>
           <h1 class="hero-title" data-split>Joias para todas as idades</h1>
-          <p class="hero-lead" data-fade>Da primeira joia do bebé às peças de toda uma vida: área infantil, coleção AE e furo de orelhas humanizado ao domicílio.</p>
+          <p class="hero-lead" data-fade>Da primeira joia do bebé às peças de toda uma vida: área infantil, coleção AE e furo de orelhas humanizado.</p>
           <ul class="hero-points" data-fade>
             <li>Área infantil e coleção AE</li>
-            <li>Furo humanizado ao domicílio, em Luanda</li>
+            <li>Furo de orelhas humanizado, em Luanda</li>
           </ul>
           <div class="hero-actions" data-fade>
             <a class="btn magnetic" href="#colecao">Ver a coleção</a>
             <a class="btn-ghost magnetic" href="#furo">Furo humanizado</a>
           </div>
         </div>
-        <figure class="hero-media">
-          <img src="img/slider-0.webp" alt="Joias da AE Joias &amp; Acessórios" width="1600" height="900" fetchpriority="high">
-        </figure>
       </article>
 
       <!-- Destaque 1 -->
@@ -407,23 +404,22 @@
       <div class="piercing-hero">
         <div class="piercing-copy reveal">
           <p class="eyebrow">Furo de orelhas humanizado · Luanda</p>
-          <h2 id="furo-titulo" data-split>O furo de orelhas que vai até à sua casa</h2>
+          <h2 id="furo-titulo" data-split>O furo de orelhas feito com todo o cuidado</h2>
           <p class="lead">O Furo de Orelhas Humanizado é um procedimento delicado, realizado com atenção ao conforto, à segurança e ao bem-estar de cada pessoa, desde bebés e crianças até adultos.</p>
-          <p class="furo-dom">Na AE – Joias &amp; Acessórios, disponibilizamos este serviço <strong>exclusivamente ao domicílio, em Luanda</strong>, proporcionando comodidade e um atendimento individualizado.</p>
+          <p class="furo-dom">Na AE – Joias &amp; Acessórios, realizamos este serviço <strong>em Luanda</strong> e podemos deslocar-nos até à casa da pessoa que precisa, proporcionando comodidade e um atendimento individualizado.</p>
           <ul class="furo-badges" aria-label="Destaques do serviço">
-            <li>Só ao domicílio</li>
+            <li>Em Luanda</li>
             <li>Método CARE</li>
             <li>Profissionais da saúde</li>
             <li>Sem pistola convencional</li>
           </ul>
           <div class="furo-actions">
             <a class="btn magnetic" href="#encomendar" data-pick="Furo humanizado">Marcar o meu furo</a>
-            <a class="btn-ghost magnetic" href="https://wa.me/244975632169?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20o%20furo%20de%20orelhas%20humanizado%20ao%20domic%C3%ADlio%2C%20em%20Luanda." target="_blank" rel="noopener">Falar no WhatsApp</a>
+            <a class="btn-ghost magnetic" href="https://wa.me/244975632169?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20o%20furo%20de%20orelhas%20humanizado%2C%20em%20Luanda." target="_blank" rel="noopener">Falar no WhatsApp</a>
           </div>
         </div>
         <figure class="piercing-media reveal">
           <img src="img/furo-humanizado.webp" alt="Brincos dourados com cristais, em aço cirúrgico, usados no furo de orelhas humanizado" width="1470" height="1070" loading="lazy">
-          <span class="furo-seal">Só ao domicílio<br><b>Luanda</b></span>
           <figcaption>Brincos em aço cirúrgico 316L, banhados a ouro 24K</figcaption>
         </figure>
       </div>
@@ -453,8 +449,8 @@
         </div>
         <ul class="furo-gallery" data-stagger>
           <li class="reveal">
-            <button class="furo-card" type="button" data-lb="img/img-furo-1.webp" data-alt="Exemplo de furo de orelhas humanizado, com brinco colocado" data-cap="Furo simétrico. Pontos marcados com precisão, para um resultado equilibrado nas duas orelhas.">
-              <span class="furo-card-media"><img src="img/img-furo-1.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="furo-card-zoom" aria-hidden="true">+</span></span>
+            <button class="furo-card" type="button" data-lb-group="furo" data-lb="img/img-furo-1.webp" data-alt="Exemplo de furo de orelhas humanizado, com brinco colocado" data-cap="Furo simétrico. Pontos marcados com precisão, para um resultado equilibrado nas duas orelhas.">
+              <span class="furo-card-media"><img src="img/img-furo-1.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="furo-card-zoom" aria-hidden="true"></span></span>
               <span class="furo-card-body">
                 <span class="furo-card-n">Exemplo 01</span>
                 <strong>Furo simétrico</strong>
@@ -464,8 +460,8 @@
             </button>
           </li>
           <li class="reveal">
-            <button class="furo-card" type="button" data-lb="img/img-furo-2.webp" data-alt="Exemplo de furo de orelhas humanizado, com brincos em aço cirúrgico" data-cap="Brincos em aço cirúrgico. Aço 316L banhado a ouro 24K, pensado para pele sensível.">
-              <span class="furo-card-media"><img src="img/img-furo-2.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="furo-card-zoom" aria-hidden="true">+</span></span>
+            <button class="furo-card" type="button" data-lb-group="furo" data-lb="img/img-furo-2.webp" data-alt="Exemplo de furo de orelhas humanizado, com brincos em aço cirúrgico" data-cap="Brincos em aço cirúrgico. Aço 316L banhado a ouro 24K, pensado para pele sensível.">
+              <span class="furo-card-media"><img src="img/img-furo-2.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="furo-card-zoom" aria-hidden="true"></span></span>
               <span class="furo-card-body">
                 <span class="furo-card-n">Exemplo 02</span>
                 <strong>Brincos em aço cirúrgico</strong>
@@ -475,8 +471,8 @@
             </button>
           </li>
           <li class="reveal">
-            <button class="furo-card" type="button" data-lb="img/img-furo-3.webp" data-alt="Exemplo de furo de orelhas humanizado, feito com cartucho individual" data-cap="Cartucho individual. Sem pistola convencional, com materiais esterilizados e descartáveis.">
-              <span class="furo-card-media"><img src="img/img-furo-3.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="furo-card-zoom" aria-hidden="true">+</span></span>
+            <button class="furo-card" type="button" data-lb-group="furo" data-lb="img/img-furo-3.webp" data-alt="Exemplo de furo de orelhas humanizado, feito com cartucho individual" data-cap="Cartucho individual. Sem pistola convencional, com materiais esterilizados e descartáveis.">
+              <span class="furo-card-media"><img src="img/img-furo-3.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="furo-card-zoom" aria-hidden="true"></span></span>
               <span class="furo-card-body">
                 <span class="furo-card-n">Exemplo 03</span>
                 <strong>Cartucho individual</strong>
@@ -486,12 +482,12 @@
             </button>
           </li>
           <li class="reveal">
-            <button class="furo-card" type="button" data-lb="img/img-furo-4.webp" data-alt="Exemplo de furo de orelhas humanizado, feito ao domicílio" data-cap="Cuidado em cada passo. Atendimento ao domicílio, com calma e carinho para toda a família.">
-              <span class="furo-card-media"><img src="img/img-furo-4.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="furo-card-zoom" aria-hidden="true">+</span></span>
+            <button class="furo-card" type="button" data-lb-group="furo" data-lb="img/img-furo-4.webp" data-alt="Exemplo de furo de orelhas humanizado" data-cap="Cuidado em cada passo. Atendimento com calma e carinho, para toda a família.">
+              <span class="furo-card-media"><img src="img/img-furo-4.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="furo-card-zoom" aria-hidden="true"></span></span>
               <span class="furo-card-body">
                 <span class="furo-card-n">Exemplo 04</span>
                 <strong>Cuidado em cada passo</strong>
-                <span class="furo-card-txt">Atendimento ao domicílio, com calma e carinho.</span>
+                <span class="furo-card-txt">Atendimento com calma e carinho, para toda a família.</span>
                 <span class="furo-card-cta">Ver foto inteira</span>
               </span>
             </button>
@@ -502,7 +498,7 @@
       <div class="furo-care reveal">
         <h3>Segurança e cuidado em cada detalhe</h3>
         <p>Priorizamos a higiene, o conforto e o bem-estar em todas as etapas do procedimento, respeitando as necessidades e o ritmo de cada pessoa.</p>
-        <p class="furo-sign">AE – Joias &amp; Acessórios. Levamos o cuidado até à sua casa.</p>
+        <p class="furo-sign">AE – Joias &amp; Acessórios. Levamos o cuidado até si.</p>
       </div>
     </div>
   </section>
@@ -730,8 +726,8 @@
           <p>Seguimos os princípios do Método CARE, com profissionais com formação na área da saúde. Há marcação simétrica dos pontos, materiais esterilizados e descartáveis, cartucho individual (sem pistola convencional), brincos em aço cirúrgico 316L banhados a ouro 24K e orientações para os cuidados depois.</p>
         </details>
         <details data-kw="furo domicilio casa loja onde local luanda marcar">
-          <summary>O furo é feito em casa ou na loja?</summary>
-          <p>O furo de orelhas é feito exclusivamente ao domicílio, em Luanda. Combinamos o dia e a hora pelo WhatsApp.</p>
+          <summary>Onde é feito o furo?</summary>
+          <p>Em Luanda. Podemos deslocar-nos até à casa da pessoa que precisa. Combinamos o local, o dia e a hora pelo WhatsApp.</p>
         </details>
         <details data-kw="bebe mes anestesica pomada dor doi idade">
           <summary>Dói? Pode ser feito num bebé?</summary>
@@ -758,6 +754,36 @@
           <p>Escolha a joia e toque em “Pedir no WhatsApp”, ou preencha a secção Encomendar. A mensagem fica pronta e é enviada pelo WhatsApp, onde confirmamos disponibilidade, valor e entrega.</p>
         </details>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= EMBALAGENS (imagens img-s) ================= -->
+  <section class="section bags" id="embalagens" aria-labelledby="embalagens-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Embalagens</p>
+          <h2 id="embalagens-titulo" data-split>Chega embalada para oferecer</h2>
+        </div>
+        <p class="lead">Cada joia segue numa embalagem pensada para presentear. Veja algumas das sacolas e caixas em que as peças chegam até si. Toque numa foto para vê-la inteira.</p>
+      </div>
+      <ul class="bags-grid" data-stagger>
+        <li class="reveal">
+          <button class="bag-card" type="button" data-lb-group="bags" data-lb="img/img-s-1.webp" data-alt="Sacola de embalagem de joias" data-cap="Embalagem para presente, em sacola e caixa.">
+            <span class="bag-media"><img src="img/img-s-1.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="furo-card-zoom" aria-hidden="true"></span></span>
+          </button>
+        </li>
+        <li class="reveal">
+          <button class="bag-card" type="button" data-lb-group="bags" data-lb="img/img-s-2.webp" data-alt="Sacola de embalagem de joias" data-cap="Embalagem para presente, em sacola.">
+            <span class="bag-media"><img src="img/img-s-2.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="furo-card-zoom" aria-hidden="true"></span></span>
+          </button>
+        </li>
+        <li class="reveal">
+          <button class="bag-card" type="button" data-lb-group="bags" data-lb="img/img-s-3.webp" data-alt="Sacola da AE Joias e Acessórios" data-cap="A sacola da AE Joias &amp; Acessórios.">
+            <span class="bag-media"><img src="img/img-s-3.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="furo-card-zoom" aria-hidden="true"></span></span>
+          </button>
+        </li>
+      </ul>
     </div>
   </section>
 
